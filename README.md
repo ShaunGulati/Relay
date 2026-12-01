@@ -27,6 +27,6 @@ git diff | relay           # prompt from stdin
 | `RELAY_GROKBOT_URL` | a Grok Bot routine webhook URL |
 | `RELAY_<AGENT>_SEND` / `_CHECK` | shell commands; override any agent |
 
-Handoffs: `SEND` runs with the brief on stdin and `$RELAY_ID`, `$RELAY_TASK`, `$RELAY_JSON` set. `CHECK` runs with `$RELAY_ID`; any output means done, and that output is the result. Duet and Grok Bot get tasks via `agent-inbox` (`tasks/<id>.md` / webhook) and reply in `results/<id>.md`. Muse has no default: set `RELAY_MUSE_SEND` (e.g. a mail command sending to Muse's address) and `RELAY_MUSE_CHECK` (prints the reply body). Tasks are logged in `~/.relay/tasks.tsv`.
+Handoffs: `SEND` runs with the brief on stdin and `$RELAY_ID`, `$RELAY_TASK`, `$RELAY_JSON` set. `CHECK` runs with `$RELAY_ID`; any output means done, and that output is the result. Duet and Muse get tasks as `tasks/<id>.md` in `agent-inbox`, Grok Bot by webhook; all reply in `results/<id>.md`. Tasks are logged in `~/.relay/tasks.tsv`.
 
-Setup: `git clone git@github.com:ShaunGulati/agent-inbox ~/agent-inbox`, set `RELAY_GROKBOT_URL`, and tell Duet and Grok Bot to watch `agent-inbox/tasks/` and write to `results/`.
+Setup: `git clone git@github.com:ShaunGulati/agent-inbox ~/agent-inbox`, set `RELAY_GROKBOT_URL`, and tell Duet, Muse and Grok Bot to watch `agent-inbox/tasks/` and write to `results/`.

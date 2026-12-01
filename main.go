@@ -22,13 +22,16 @@ var rules string
 
 var model = env("RELAY_MODEL", "claude")
 
-// Default async hooks; override with RELAY_<AGENT>_SEND / RELAY_<AGENT>_CHECK. Muse has none yet.
+// Default async hooks; override with RELAY_<AGENT>_SEND / RELAY_<AGENT>_CHECK.
 const inbox = `cd "${RELAY_INBOX:-$HOME/agent-inbox}" && `
+const inboxSend = inbox + `mkdir -p tasks && cat > tasks/$RELAY_ID.md && git add tasks && git commit -qm "relay: $RELAY_ID" && git push -q`
 const inboxCheck = inbox + `git pull -q --ff-only && cat results/$RELAY_ID.md 2>/dev/null`
 
 var hooks = map[string]string{
-	"DUET_SEND":     inbox + `mkdir -p tasks && cat > tasks/$RELAY_ID.md && git add tasks && git commit -qm "relay: $RELAY_ID" && git push -q`,
+	"DUET_SEND":     inboxSend,
 	"DUET_CHECK":    inboxCheck,
+	"MUSE_SEND":     inboxSend,
+	"MUSE_CHECK":    inboxCheck,
 	"GROKBOT_SEND":  `curl -sf -H 'Content-Type: application/json' -d "$RELAY_JSON" "${RELAY_GROKBOT_URL:?set RELAY_GROKBOT_URL}"`,
 	"GROKBOT_CHECK": inboxCheck,
 }
